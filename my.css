@@ -1,0 +1,225 @@
+/* --- Fonts --- */
+@font-face {
+  font-family: 'Damn Noisy Kids';
+  src: url('Fonts/damn-noisy-kids.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Top Secret';
+  src: url('Fonts/top-secret.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Crimes Times Six';
+  src: url('Fonts/crimes-times-six.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* --- Background --- */
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url(images/Background.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #ff1529;
+  font-family: 'Crimes Times Six';
+}
+
+/* --- Header --- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2vw 5vw;
+  gap: 2vw;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background-color: #70030c96;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  width: clamp(120px, 25vw, 280px);
+  height: auto;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 6rem);
+  flex-grow: 1;
+  text-align: right;
+  font-family: 'Damn Noisy Kids';
+  color: #ce0819;
+  text-shadow: 2px 2px 4px #000, 0 0 10px #ff0000, 0 0 20px #990000;
+  letter-spacing: 2px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* --- Text Styles --- */
+.definition {
+  font-size: 20px;
+  font-family: 'Top Secret';
+  color: #fc061a;
+}
+
+.subDef {
+  font-size: 17px;
+  font-family: 'Top Secret';
+  color: #ca0414;
+  margin-bottom: 2em;
+}
+
+.text {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* --- Divider --- */
+hr {
+  border: none;
+  height: 4.5px;
+  background-color: #9b0411f5;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.5),
+              0 2px 2px rgba(0,0,0,0.3);
+  margin: 25px auto;
+  width: 90%;
+}
+
+/* --- Images --- */
+img {
+  float: left;
+  border: 2px solid #ce0819;
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- MAIN CONTENT WRAPPER --- */
+.main-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+/* --- BODY TEXT CONTAINER --- */
+.content {
+  flex: 1;
+  min-width: 60%;
+  max-width: 850px;
+  background-color: rgba(0, 0, 0, 0.65);
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+/* --- SIDEBAR (TOC + FORM) --- */
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+
+/* --- Containers inside Sidebar --- */
+.form-container,
+.toc-container {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  background-color: #a60816;
+}
+
+/* --- TOC Table --- */
+.toc-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.toc-table th {
+  background-color: #ad0311;
+  padding: 10px;
+  text-align: left;
+}
+
+.toc-table td {
+  padding: 8px;
+}
+
+.toc-table tbody tr:nth-child(odd) {
+  background-color: #111;
+  color: white;
+}
+
+.toc-table tbody tr:nth-child(even) {
+  background-color: rgba(75, 50, 50, 0.336);
+  color: white;
+}
+
+.toc-table a {
+  color: #ce0819;
+  text-decoration: none;
+}
+
+.toc-table a:hover {
+  text-decoration: underline;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 1024px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .title {
+    text-align: center;
+    white-space: normal;
+  }
+
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .sidebar {
+    width: 90%;
+    position: static;
+    margin-top: 1rem;
+  }
+
+  .content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 60%;
+    max-width: 180px;
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+
+  .content {
+    padding: 1rem;
+  }
+}
